@@ -2,8 +2,6 @@
 
 Automação por linha de comando para arquivos do **EPLAN Electric P8** e do **EPLAN Pro Panel**, com saída em JSON e simulação por padrão. Seu agente de IA lê projetos, gera a prévia de macros, audita listas de I/O do CLP e compara revisões.
 
-> **Situação:** primeira versão (`v0.2.0`) em preparação. A página do produto e o instalador abrem junto com ela.
-
 - **Página do produto:** [startautomation.com.br/eplan-cli/](https://startautomation.com.br/eplan-cli/) · [English](README.md)
 - **Instalação rápida (PowerShell 7, sem administrador):**
 
