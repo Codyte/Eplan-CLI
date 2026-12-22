@@ -1,3 +1,51 @@
+<!-- ====================== BEGIN NAV INDEX ====================== -->
+<!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
+<!--   L49     139B  Eplan-CLI Verb Reference -->
+<!--   L53     5.6K  Summary -->
+<!--   L100    221B  `version` -->
+<!--   L107    273B  `env` -->
+<!--   L114    356B  `diag` -->
+<!--   L123    287B  `doctor` -->
+<!--   L130    712B  `help` -->
+<!--   L143    481B  `capabilities` -->
+<!--   L154    613B  `changelog` -->
+<!--   L167    1.3K  `feedback` -->
+<!--   L189    335B  `licenses` -->
+<!--   L198    430B  `daemon` -->
+<!--   L207    849B  `project-info` -->
+<!--   L220    1.1K  `project-read` -->
+<!--   L243    911B  `project-catalog` -->
+<!--   L258    917B  `archive-inspect` -->
+<!--   L273    893B  `archive-extract` -->
+<!--   L287    1.2K  `dict-search` -->
+<!--   L306    664B  `macro-inspect` -->
+<!--   L317    1.0K  `macro-preview` -->
+<!--   L332   1003B  `edz-inspect` -->
+<!--   L347    1.2K  `scheme-inspect` -->
+<!--   L367    833B  `api-catalog` -->
+<!--   L381    1.1K  `script-gen` -->
+<!--   L397    979B  `io-manifest` -->
+<!--   L412    453B  `snapshot` -->
+<!--   L421    458B  `diff` -->
+<!--   L431    492B  `index-sync` -->
+<!--   L441    739B  `index-query` -->
+<!--   L454    1.3K  `rules-check` -->
+<!--   L472    665B  `export-doc` -->
+<!--   L483    670B  `bridge` -->
+<!--   L496    860B  `batch` -->
+<!--   L509    544B  `where` -->
+<!--   L521    578B  `kb` -->
+<!--   L534    1.1K  `parts-read` -->
+<!--   L559    677B  `parts-diff` -->
+<!--   L574    1.2K  `project-3d` -->
+<!--   L593    823B  `macro-export` -->
+<!--   L607    771B  `project-search` -->
+<!--   L624    889B  `project-devices` -->
+<!--   L643    826B  `project-connections` -->
+<!--   L661    698B  `project-reports` -->
+<!--   L677    985B  `panel-spec` -->
+<!-- ======================= END NAV INDEX ======================= -->
+
 # Eplan-CLI Verb Reference
 
 Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by default (`--apply` required).
@@ -13,20 +61,20 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 | `help` | 0 | infra | no | List verbs, search by PT/EN intent (--search), print machine-readable catalog (--json), or emit compact verb schema (--schema). |
 | `capabilities` | 0 | infra | no | Machine-readable verb matrix (ring, family, writes) plus live EPLAN host availability. |
 | `changelog` | 0 | infra | no | Search CHANGELOG.md entries by version (--since), verb (--verb), or keyword (--search). |
-| `feedback` | 0 | infra | yes | Draft, inspect, or submit structured field feedback using CliFeedbackEngine (dry-run unless --apply). |
+| `feedback` | 0 | infra | yes | Draft, preview, or send redacted field feedback (dry-run unless --apply). |
 | `licenses` | 0 | infra | no | Show license status and machine id; --activate performs the one-time online activation. |
-| `daemon` | 0 | infra | no | Report local CLI daemon status (Ring-0 fast-start helper). |
+| `daemon` | 0 | infra | no | Keep a warm process for repeated calls (status, start, stop); agents reach it through the codyte MCP server. |
 | `project-info` | 0 | project | no | Inspect an offline EPLAN .elk/.edb project (ProjectInfo.xml metadata, multilingual description, structure, file inventory, and EC configurator JSON summary). |
 | `project-read` | 0 | project | no | Read offline .edb table rows, summaries, or raw records without an EPLAN license. |
 | `project-catalog` | 0 | project | no | Query EPLAN Projects.db SQLite catalog (auto-discovers O_Data if --file omitted). |
 | `archive-inspect` | 0 | archive | no | Inspect a .zw1/.zw9 7z archive offline, detecting .elk/.edb and reading ProjectInfo.xml in memory. |
 | `archive-extract` | 0 | archive | yes | Safely extract a .zw1/.zw9 archive with zip-slip, overwrite, and .lck guards (dry-run default; --apply). |
 | `dict-search` | 0 | translation | no | Search Translate.db dictionary, NonTranslatedWords, LockedTerm, or coverage stats. |
-| `macro-inspect` | 0 | macro | no | Inspect EPLAN PXF graphics (.ema/.ems/.emp macros, .f* forms, .fn1 plot frames, .fc2 contours): metadata, variants, layers, symbol libs, object counts. |
+| `macro-inspect` | 0 | macro | no | Inspect EPLAN PXF graphics (.ema/.ems/.emp macros, .f* forms, .fn1 plot frames, .fc2 contours): metadata, variants, layers, object counts; 3D box, mates, drillings. |
 | `macro-preview` | 0 | macro | yes | Render SVG previews for EPLAN macros (.ema/.ems/.emp: operator,layers,bounds,wiring) or .elk/.edb schematic pages (operator,qa). |
 | `edz-inspect` | 0 | macro | yes | Inspect .edz archive/folder (assets, thermal/mechanical, gaps) or validate/edit parts XML (XPamExportXml). |
 | `scheme-inspect` | 0 | config | yes | Inspect EPLAN XML schemes (CAT/MOD/SETTING) or generate/validate label schemes (--spec). |
-| `api-catalog` | 0 | api | no | Query all local EPLAN API XML docs (auto-discovered Eplan.EplApi.*.xml) offline. |
+| `api-catalog` | 0 | api | no | Query local EPLAN API docs offline: signatures with return type and static, action parameters. |
 | `script-gen` | 0 | api | yes | Generate headless-safe EPLAN C# scripts or validate an existing .cs script offline (--check [--strict]). |
 | `io-manifest` | 0 | ecosystem | yes | Export or cross-audit io-manifest/v1 PLC I/O signals from .elk/.edb, CSV, TSV, AML/XML, or JSON. |
 | `snapshot` | 0 | snapshot | yes | Create a deterministic eplan-snapshot/v1 JSON snapshot of a project, macro, EDZ, scheme/XML, or folder. |
@@ -36,6 +84,18 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 | `rules-check` | 0 | qa | no | Run QA rules EPL001-EPL017 (incl. offline .elk/.edb audit, IEC/NFPA, macro bounds) on a project, macro, XML, or folder. |
 | `export-doc` | 0 | export | yes | Generate a deterministic Markdown report for an EPLAN project, macro, or folder. |
 | `bridge` | 1 | bridge | yes | Ring-1 EPLAN bridge: CommandLineActions and object ops; write ops preview until --apply. |
+| `batch` | 0 | agent | yes | Run many verbs in one process (one bridge start); `$ref:ID.path` or `key=$ref:ID.path` passes a result on. |
+| `where` | 0 | agent | no | Find projects, macros, parts and archives by name in EPLAN data folders and the current directory. |
+| `kb` | 0 | agent | no | Read the shipped docs by file, section or search term. |
+| `parts-read` | 0 | parts | no | Search and read parts master data offline (.alk/.adb or a project), named fields, no license. |
+| `parts-diff` | 0 | parts | no | Compare the parts stored in a project with a parts database (missing, differing values). |
+| `project-3d` | 0 | project | no | Offline 3D of a project: spaces, enclosures, device positions and boxes, drillings, routing segments, wire lengths. |
+| `macro-export` | 0 | macro | yes | Export the 3D geometry of a macro to STL or OBJ (mm), or dump its BREP solids, for other CAD tools. |
+| `project-search` | 0 | project | no | Search text in every table of a project offline (record, field, value, page, device). |
+| `project-devices` | 0 | project | no | Device list offline: one row per device with tag, structure, parts, description, page, terminals. |
+| `project-connections` | 0 | project | no | Connections offline: from/to device and pin, wire number, color, cross-section, length, cable, net. |
+| `project-reports` | 0 | project | no | Evaluations offline: report pages by type, embedded form templates, generation dates. |
+| `panel-spec` | 0 | panel | yes | Check a control panel layout (JSON eplan-panel/v1, mm) offline and draw its front view as SVG. |
 
 ## `version`
 
@@ -107,15 +167,24 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 ## `feedback`
 
 - **Ring:** 0 · **Family:** infra · **Writes:** yes (dry-run default, `--apply` required)
-- **Summary:** Draft, inspect, or submit structured field feedback using CliFeedbackEngine (dry-run unless --apply).
-- **Usage:** `eplan feedback [--draft] [--file FILE] [--note TEXT] [--title TEXT] [--out FILE] [--redact] [--apply]`
-- **Example:** `eplan feedback --draft --out workspace/feedback.md`
+- **Summary:** Draft, preview, or send redacted field feedback (dry-run unless --apply).
+- **Usage:** `eplan feedback --note "TEXT" [--title "T"] [--kind K] [--contact EMAIL] [--apply] | eplan feedback --draft [--out FILE] [--max N] [--since ISO | --all] | eplan feedback --file FILE [--kind K] [--contact EMAIL] [--archive] [--apply]  (FILE also accepted as positional) | eplan feedback --history [--max N] | eplan feedback --reset-cursor`
+- **Example:** `eplan feedback --draft`
 - **Options:**
-  - `--draft` (`flag`): Generate a local feedback draft merging telemetry.
-  - `--file` (`path`): Path to filled feedback markdown.
-  - `--note` (`text`): Inline feedback note.
-  - `--title` (`text`): Short title for inline note.
-  - `--out` (`path`): Output path for --draft.
+  - `--note` (`text`): Send or preview a quick inline.
+  - `--title` (`t`): Short report title.
+  - `--draft` (`flag`): Draft a redacted report from.
+  - `--out` (`file`): Destination file for --draft.
+  - `--since` (`iso`): Harvest telemetry strictly newer.
+  - `--all` (`flag`): Ignore saved cursor and scan all.
+  - `--file` (`file`): Markdown report file to preview.
+  - `--kind` (`k`): Report kind: bug | gap | idea |.
+  - `--contact` (`email`): Optional reply-to e-mail.
+  - `--archive` (`flag`): Move the sent file to.
+  - `--history` (`flag`): List locally recorded sent.
+  - `--max` (`n`): Maximum items for --draft or.
+  - `--reset-cursor` (`flag`): Delete .feedback-cursor.json so.
+  - `--workspace` (`dir`): Override workspace directory for.
 
 ## `licenses`
 
@@ -129,9 +198,11 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 ## `daemon`
 
 - **Ring:** 0 · **Family:** infra · **Writes:** no (read-only)
-- **Summary:** Report local CLI daemon status (Ring-0 fast-start helper).
-- **Usage:** `eplan daemon [status]`
-- **Example:** `eplan daemon status`
+- **Summary:** Keep a warm process for repeated calls (status, start, stop); agents reach it through the codyte MCP server.
+- **Usage:** `eplan daemon [status|start|stop] [--idle-sec N]`
+- **Example:** `eplan daemon start --idle-sec 600`
+- **Options:**
+  - `--idle-sec` (`int`): With start: stop by itself after N seconds without calls (default 180).
 
 ## `project-info`
 
@@ -153,9 +224,9 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 - **Usage:** `eplan project-read <elk|edb|dir> [--tables] --table <name> [--fields k1,k2] [--summary] [--unplaced] [--search q] [--class N] [--max 20]`
 - **Example:** `eplan project-read sample.elk --table function --search K1 --fields id,dt,page,symbol,pins`
 - **Options:**
-  - `--file` (`path`): .elk file, .edb dir, or parent dir.
-  - `--table` (`name`): Table or virtual view: bom,cable (bare lists tables).
-  - `--tables` (`flag`): List readable tables and counts.
+  - `--file` (`path`): .elk, .edb or dir.
+  - `--table` (`name`): Table or view: bom,cable (bare lists).
+  - `--tables` (`flag`): List tables.
   - `--props` (`ids`): Property ids (csv).
   - `--fields` (`keys`): Row keys, e.g. id,dt,page.
   - `--summary` (`flag`): Counts only (no rows).
@@ -163,10 +234,11 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
   - `--search` (`text`): Substring filter.
   - `--class` (`int`): Object class id.
   - `--lang` (`lang`): Default pt_BR.
-  - `--max` (`int`): Rows per call (default 20, max 200).
-  - `--offset` (`int`): Skip N matches (use nextOffset).
-  - `--names` (`flag`): Resolve property names via API XML.
+  - `--max` (`int`): Default 20, max 200.
+  - `--offset` (`int`): Skip N matches.
+  - `--names` (`flag`): Property names.
   - `--raw-id` (`int`): Hex/ASCII dump + bags of one id.
+  - `--csv` (`path`): CSV file.
 
 ## `project-catalog`
 
@@ -234,12 +306,13 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 ## `macro-inspect`
 
 - **Ring:** 0 · **Family:** macro · **Writes:** no (read-only)
-- **Summary:** Inspect EPLAN PXF graphics (.ema/.ems/.emp macros, .f* forms, .fn1 plot frames, .fc2 contours): metadata, variants, layers, symbol libs, object counts.
-- **Usage:** `eplan macro-inspect <file> [--details]`
+- **Summary:** Inspect EPLAN PXF graphics (.ema/.ems/.emp macros, .f* forms, .fn1 plot frames, .fc2 contours): metadata, variants, layers, object counts; 3D box, mates, drillings.
+- **Usage:** `eplan macro-inspect <file> [--details] [--all-mates]`
 - **Example:** `eplan macro-inspect part.ema --details`
 - **Options:**
   - `--file` (`path`): PXF file path (.ema/.ems/.emp/.f*/.fn1/.fc2).
   - `--details` (`flag`): Include per-variant connection points, placeholders, and P*/A* attributes.
+  - `--all-mates` (`flag`): 3D macros: list every mate and drilling (default 12 and 20).
 
 ## `macro-preview`
 
@@ -294,15 +367,15 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 ## `api-catalog`
 
 - **Ring:** 0 · **Family:** api · **Writes:** no (read-only)
-- **Summary:** Query all local EPLAN API XML docs (auto-discovered Eplan.EplApi.*.xml) offline.
-- **Usage:** `eplan api-catalog [--bin <dir>] [--source <stem|all>] [--search <term>] [--sig <Type.Member>] [--action <name>] [--max <N>]`
+- **Summary:** Query local EPLAN API docs offline: signatures with return type and static, action parameters.
+- **Usage:** `eplan api-catalog [--bin <dir>] [--source <stem|all>] [--search <term>] [--sig <Type|Member|Type.Member>] [--action <name>] [--max <N>]`
 - **Example:** `eplan api-catalog --action DeviceList`
 - **Options:**
   - `--bin` (`path`): EPLAN Bin directory with XML docs.
   - `--source` (`string`): XML stem (actions, heservices, datamodel, remoteclient, afu, ...) or all.
   - `--search` (`query`): Filter types/actions/methods.
-  - `--sig` (`query`): Full overload signatures for Type.Member.
-  - `--action` (`name`): Full uncapped docs for one action.
+  - `--sig` (`query`): Signatures by name: Type, Member or Type.Member.
+  - `--action` (`name`): One action: docs and params (name, required, values).
   - `--max` (`int`): Max items returned (default: 30).
 
 ## `script-gen`
@@ -312,7 +385,7 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 - **Usage:** `eplan script-gen [--template <tpl>] [--name <Action>] [--project <elk>] [--param K=V]... [--out <file.cs>] [--check <file.cs>] [--bin <dir>] [--strict] [--apply]`
 - **Example:** `eplan script-gen --template export-pdf --name ExportPdf --param EXPORTSCHEME=Default --out out.cs --apply`
 - **Options:**
-  - `--template` (`enum`): export-pdf|export-dxf|reports|check|backup|plc-export|parts-list|custom.
+  - `--template` (`enum`): export-pdf|export-dxf|reports|check|backup|plc-export|parts-list|export-3d|model-view|custom.
   - `--name` (`name`): Declared action name.
   - `--project` (`path`): Target .elk project path.
   - `--param` (`k=v`): Inject/override template parameter KEY=VALUE (repeatable).
@@ -414,9 +487,206 @@ Auto-generated from canonical `VerbRegistry`. Every mutating verb is dry-run by 
 - **Usage:** `eplan bridge --op <op> [--project <elk>] [--arg k=v ...] [--mock] [--apply]`
 - **Example:** `eplan bridge --op check --project C:\P\Demo.elk --apply`
 - **Options:**
-  - `--op` (`op`): Operation; `--op list` shows ops and their keys.
+  - `--op` (`op`): Operation; `--op list` (detail: --arg name=<op> or search=<term>).
   - `--project` (`path`): Project .elk (same as --arg project=).
   - `--arg` (`k=v`): Op param k=v (repeatable).
   - `--args` (`k=v;k=v`): Op params k=v;k2=v2.
   - `--mock` (`flag`): Mock host.
+
+## `batch`
+
+- **Ring:** 0 · **Family:** agent · **Writes:** yes (dry-run default, `--apply` required)
+- **Summary:** Run many verbs in one process (one bridge start); `$ref:ID.path` or `key=$ref:ID.path` passes a result on.
+- **Usage:** `eplan batch (--script FILE | --inline 'a=verb args; verb $ref:a.path') [--check] [--fail-fast] [--digest] [--apply]`
+- **Example:** `eplan batch --inline 'f=where sample --ext elk; project-info $ref:f.files.0.path' --digest`
+- **Options:**
+  - `--script` (`path`): JSON file {"items":[{"id","verb","args":[]}]}.
+  - `--inline` (`text`): 'id=verb args; verb args' (ids default to s1, s2; single-quote in PowerShell).
+  - `--check` (`flag`): Validate every step and run nothing.
+  - `--fail-fast` (`flag`): Skip all steps after the first failure.
+  - `--digest` (`flag`): Per step keep only ok, counts and scalar fields.
+
+## `where`
+
+- **Ring:** 0 · **Family:** agent · **Writes:** no (read-only)
+- **Summary:** Find projects, macros, parts and archives by name in EPLAN data folders and the current directory.
+- **Usage:** `eplan where <name> [--ext elk,ema] [--max 20] [--root DIR]`
+- **Example:** `eplan where sample --ext elk`
+- **Options:**
+  - `--name` (`name`): Name, stem or part of it.
+  - `--ext` (`csv`): Extensions, comma separated.
+  - `--max` (`int`): Max files returned (default 20).
+  - `--root` (`path`): Search only this directory (repeatable).
+
+## `kb`
+
+- **Ring:** 0 · **Family:** agent · **Writes:** no (read-only)
+- **Summary:** Read the shipped docs by file, section or search term.
+- **Usage:** `eplan kb [--list] [--file DOC] [--section HEADING] [--search TERM] [--max-bytes N]`
+- **Example:** `eplan kb --file SKILL.md --section Rules`
+- **Options:**
+  - `--list` (`flag`): List docs, or the sections of --file.
+  - `--file` (`doc`): Doc name, e.g. LIMITES.
+  - `--section` (`text`): Heading (needs --file).
+  - `--search` (`query`): Lines containing the term.
+  - `--max-bytes` (`int`): Text cap (default 6000).
+
+## `parts-read`
+
+- **Ring:** 0 · **Family:** parts · **Writes:** no (read-only)
+- **Summary:** Search and read parts master data offline (.alk/.adb or a project), named fields, no license.
+- **Usage:** `eplan parts-read [--file <alk|adb|elk|edb>] [--search q] [--maker X] [--part NR] [--summary] [--all --detail --out-file f.json]`
+- **Example:** `eplan parts-read --search contactor --max 10`
+- **Options:**
+  - `--file` (`path`): Default: installed DB.
+  - `--kind` (`name`): parts, makers, drilling, ...
+  - `--search` (`text`): Substring.
+  - `--maker` (`text`): Short name.
+  - `--type` (`int`): partType code.
+  - `--group` (`int`): group code.
+  - `--subgroup` (`int`): subGroup code.
+  - `--missing` (`csv`): macro,dimensions,weight,...
+  - `--fields` (`csv`): Columns (csv) or all.
+  - `--part` (`name`): One record, full detail.
+  - `--variant` (`name`): With --part.
+  - `--summary` (`flag`): Counts only.
+  - `--all` (`flag`): Every record.
+  - `--detail` (`flag`): With --all: parts/v1.
+  - `--max` (`int`): Default 20.
+  - `--offset` (`int`): Skip N.
+  - `--lang` (`lang`): Default en_US.
+
+## `parts-diff`
+
+- **Ring:** 0 · **Family:** parts · **Writes:** no (read-only)
+- **Summary:** Compare the parts stored in a project with a parts database (missing, differing values).
+- **Usage:** `eplan parts-diff <elk|edb> [--db <alk|adb>] [--fields a,b] [--max 20] [--offset N]`
+- **Example:** `eplan parts-diff sample.elk --fields height,width,depth`
+- **Options:**
+  - `--file` (`path`): Project .elk or .edb.
+  - `--db` (`path`): Default: installed DB.
+  - `--fields` (`csv`): Compare only these (csv).
+  - `--include-missing-project` (`flag`): List DB-only parts.
+  - `--max` (`int`): Default 20.
+  - `--offset` (`int`): Skip N.
+  - `--lang` (`lang`): Default en_US.
+
+## `project-3d`
+
+- **Ring:** 0 · **Family:** project · **Writes:** no (read-only)
+- **Summary:** Offline 3D of a project: spaces, enclosures, device positions and boxes, drillings, routing segments, wire lengths.
+- **Usage:** `eplan project-3d <elk|edb|dir> [--tree] [--drillings] [--routing] [--dt tag] [--space loc] [--search q] [--fields k1,k2] [--max 20] [--offset 0] [--macros dir]`
+- **Example:** `eplan project-3d sample.elk --space A1 --fields dt,part,position,box`
+- **Options:**
+  - `--file` (`path`): .elk file, .edb dir, or parent dir.
+  - `--tree` (`flag`): Installation spaces, enclosures and their devices.
+  - `--drillings` (`flag`): Drillings placed in the project.
+  - `--routing` (`flag`): 3D routing segments and connection wire lengths.
+  - `--dt` (`tag`): Device tag, full or without structure (e.g. +A1-FC1).
+  - `--space` (`location`): Installation location (e.g. A1).
+  - `--search` (`text`): Substring of tag, part number or macro.
+  - `--fields` (`keys`): Row keys, e.g. dt,part,position,box.
+  - `--max` (`int`): Rows per call (default 20, max 200).
+  - `--offset` (`int`): Skip N rows (use nextOffset).
+  - `--macros` (`path`): EPLAN Macros folder (default: beside the project, else installed).
+
+## `macro-export`
+
+- **Ring:** 0 · **Family:** macro · **Writes:** yes (dry-run default, `--apply` required)
+- **Summary:** Export the 3D geometry of a macro to STL or OBJ (mm), or dump its BREP solids, for other CAD tools.
+- **Usage:** `eplan macro-export <file.ema> --out <file> [--format stl|obj|brep] [--frame device|page] [--variant id] [--apply] [--force]`
+- **Example:** `eplan macro-export part_3D.ema --out part.stl --apply`
+- **Options:**
+  - `--file` (`path`): Macro file (.ema) with 3D geometry.
+  - `--out` (`path`): Output file.
+  - `--format` (`name`): stl (binary), obj or brep (default: from --out extension).
+  - `--frame` (`name`): device (default) or page (macro drawing axes).
+  - `--variant` (`id`): MacroVariant id (default: first with geometry).
+  - `--force` (`flag`): Overwrite existing files.
+
+## `project-search`
+
+- **Ring:** 0 · **Family:** project · **Writes:** no (read-only)
+- **Summary:** Search text in every table of a project offline (record, field, value, page, device).
+- **Usage:** `eplan project-search <elk|edb> --search text [--table a,b] [--field 20011] [--exact] [--max 20]`
+- **Example:** `eplan project-search sample.elk --search K1 --table Function,Connection`
+- **Options:**
+  - `--file` (`path`): .elk or .edb.
+  - `--search` (`text`): Text to find.
+  - `--table` (`csv`): Only these tables (csv).
+  - `--field` (`name`): Property id, field key or name.
+  - `--exact` (`flag`): Whole value only.
+  - `--max` (`int`): Default 20, max 200.
+  - `--offset` (`int`): Skip N.
+  - `--lang` (`lang`): Default pt_BR.
+  - `--csv` (`path`): CSV file.
+
+## `project-devices`
+
+- **Ring:** 0 · **Family:** project · **Writes:** no (read-only)
+- **Summary:** Device list offline: one row per device with tag, structure, parts, description, page, terminals.
+- **Usage:** `eplan project-devices <elk|edb> [--search q] [--location A1] [--plant X] [--code K] [--part nr] [--with-parts] [--csv f.csv]`
+- **Example:** `eplan project-devices sample.elk --code XD --with-parts`
+- **Options:**
+  - `--file` (`path`): .elk or .edb.
+  - `--search` (`text`): Tag, text or part.
+  - `--plant` (`name`): Exact = identifier.
+  - `--location` (`name`): Exact + identifier.
+  - `--code` (`name`): Exact device code.
+  - `--part` (`text`): Part number substring.
+  - `--with-parts` (`flag`): Only devices with parts.
+  - `--max` (`int`): Default 20, max 200.
+  - `--offset` (`int`): Skip N.
+  - `--lang` (`lang`): Default pt_BR.
+  - `--csv` (`path`): CSV file.
+
+## `project-connections`
+
+- **Ring:** 0 · **Family:** project · **Writes:** no (read-only)
+- **Summary:** Connections offline: from/to device and pin, wire number, color, cross-section, length, cable, net.
+- **Usage:** `eplan project-connections <elk|edb> [--of -K1[:pin]] [--net name] [--cable W1] [--nets|--parts] [--csv f.csv]`
+- **Example:** `eplan project-connections sample.elk --of -XD1:1`
+- **Options:**
+  - `--file` (`path`): .elk or .edb.
+  - `--of` (`tag`): Device or device:pin.
+  - `--net` (`name`): Potential name or value.
+  - `--cable` (`tag`): Cable tag.
+  - `--search` (`text`): Substring.
+  - `--nets` (`flag`): One row per potential.
+  - `--parts` (`flag`): One row per part: count, total length.
+  - `--max` (`int`): Default 20, max 200.
+  - `--offset` (`int`): Skip N.
+  - `--csv` (`path`): CSV file.
+
+## `project-reports`
+
+- **Ring:** 0 · **Family:** project · **Writes:** no (read-only)
+- **Summary:** Evaluations offline: report pages by type, embedded form templates, generation dates.
+- **Usage:** `eplan project-reports <elk|edb> [--pages|--templates] [--type text] [--csv f.csv]`
+- **Example:** `eplan project-reports sample.elk --pages --type terminal`
+- **Options:**
+  - `--file` (`path`): .elk or .edb.
+  - `--pages` (`flag`): One row per report page.
+  - `--templates` (`flag`): Embedded forms.
+  - `--type` (`text`): Form or type substring.
+  - `--max` (`int`): Default 20, max 200.
+  - `--offset` (`int`): Skip N.
+  - `--lang` (`lang`): Default pt_BR.
+  - `--csv` (`path`): CSV file.
+
+## `panel-spec`
+
+- **Ring:** 0 · **Family:** panel · **Writes:** yes (dry-run default, `--apply` required)
+- **Summary:** Check a control panel layout (JSON eplan-panel/v1, mm) offline and draw its front view as SVG.
+- **Usage:** `eplan panel-spec <panel.json> [--db <alk>] [--preview --out <f.svg> [--apply] [--force]] [--max N] [--offset N] | --init [--out <f.json> [--apply]]`
+- **Example:** `eplan panel-spec panel.json --preview --out panel.svg --apply`
+- **Options:**
+  - `--file` (`path`): Keys: cabinet, plate, rails, ducts, devices(tag, rail|x,y, size|macro|part), clearance.
+  - `--init` (`flag`): Minimal valid spec; --out F --apply saves it.
+  - `--preview` (`flag`): Front view SVG (needs --out).
+  - `--out` (`path`): SVG (or --init JSON) file.
+  - `--force` (`flag`): Overwrite --out.
+  - `--db` (`path`): Parts database for device part sizes (default: installed).
+  - `--max` (`int`): Devices and findings per call (default 12).
+  - `--offset` (`int`): Skip N rows.
 
